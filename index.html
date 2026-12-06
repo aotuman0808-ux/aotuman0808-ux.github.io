@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巴塔木的创始人的个人网站</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 固定导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* 首页英雄区 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #2563eb;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 通用板块样式 */
+        section {
+            padding: 5rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+
+        /* 关于我板块 */
+        .about {
+            background: white;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            margin: 0 auto;
+            /* 替换头像：background-image: url('你的头像图片地址'); */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 作品展示板块 */
+        .works {
+            background: #f8f9fa;
+        }
+        .works-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .work-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .work-img {
+            width: 100%;
+            height: 200px;
+            background: #e5e7eb;
+            /* 替换作品图：background-image: url('你的作品图片地址'); */
+            background-size: cover;
+            background-position: center;
+        }
+        .work-info {
+            padding: 1.5rem;
+        }
+        .work-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+        .work-info p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* 联系方式板块 */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .contact-item {
+            padding: 1rem 2rem;
+            background: #f3f4f6;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .contact-item:hover {
+            background: #e5e7eb;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            background: #1f2937;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* 移动端响应式适配 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">我的主页</div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#works">作品</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- 首页英雄区 -->
+    <section class="hero" id="home">
+        <h1>你好，我是巴塔木的创始人</h1>
+        <p>欢迎来到我的个人网站，这里记录我的作品、经历与想法</p>
+        <a href="#about" class="btn">了解更多</a>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about" id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <div class="avatar"></div>
+            <div class="about-text">
+                <h3>自我介绍</h3>
+                <p>这里填写你的个人介绍，比如你的职业、擅长领域、兴趣爱好等。可以简单介绍你的学习/工作经历，以及你正在专注的事情。</p>
+                <br>
+                <p>可以补充更多细节，比如掌握的技能、获得的成就、个人理念等，让访客快速了解你。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section class="works" id="works">
+        <h2 class="section-title">我的作品</h2>
+        <div class="works-grid">
+            <div class="work-card">
+                <div class="work-img"></div>
+                <div class="work-info">
+                    <h3>WSRSTY电视台</h3>
+                    <p>？？？WSRSTY电视台1983？？？</p>
+                  <a></a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"></div>
+                <div class="work-info">
+                    <h3>作品名称2</h3>
+                    <p>作品简介，描述项目内容、使用技术、你的角色等信息。</p>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"></div>
+                <div class="work-info">
+                    <h3>作品名称3</h3>
+                    <p>作品简介，描述项目内容、使用技术、你的角色等信息。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">联系我</h2>
+        <p>有合作意向或想法交流，欢迎通过以下方式联系我</p>
+        <div class="contact-links">
+            <a href="mailto:your-email@example.com" class="contact-item">📧 邮箱</a>
+            <a href="#" class="contact-item">💬 微信</a>
+            <a href="#" class="contact-item">🐙 GitHub</a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 我的个人网站 | 保留所有权利</p>
+    </footer>
+
+    <script>
+        // 锚点平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动阴影效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.boxShadow = window.scrollY > 50 
+                ? '0 4px 20px rgba(0,0,0,0.1)' 
+                : '0 2px 10px rgba(0,0,0,0.05)';
+        });
+    </script>
+</body>
+</html>
