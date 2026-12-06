@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>📺 复古电视台 · WSRSTY TV · 1983</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-pink:   #ff2d95;
+    --neon-cyan:   #00f0ff;
+    --neon-yellow: #ffe600;
+    --neon-purple: #b537f2;
+    --wood-dark:   #3a1f10;
+    --wood-mid:    #5a3216;
+    --wood-light:  #7a4620;
+    --crt-bg:      #0a0614;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'VT323', 'Courier New', monospace;
+    color: #fff;
+    background: var(--crt-bg);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ 1980s 合成器浪潮背景 ============ */
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1a0533 0%, #3b0f63 35%, #7a1e6e 60%, #2b0a3d 100%);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 70% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 40% 8%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 85% 25%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 10% 40%, #fff 50%, transparent 51%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: .35; }
+    to   { opacity: 1; }
+  }
+
+  .sun {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46vmin;
+    height: 46vmin;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffe600 0%, #ff9a00 55%, #ff2d95 100%);
+    box-shadow: 0 0 80px 20px rgba(255, 45, 149, .5), 0 0 40px rgba(255, 230, 0, .35);
+    overflow: hidden;
+  }
+
+  .sun::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 14px,
+      rgba(26, 5, 51, .9) 14px,
+      rgba(26, 5, 51, .9) 22px
+    );
+    border-radius: 50%;
+  }
+
+  .grid {
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    transform: translateX(-50%) perspective(420px) rotateX(58deg);
+    width: 200%;
+    height: 120%;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, .5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, .5) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    animation: grid-move 1.2s linear infinite;
+  }
+
+  @keyframes grid-move {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 42px, 0 0; }
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(5, 0, 12, .9) 100%);
+  }
+
+  /* ============ 主体 ============ */
+  main {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(30px, 6vh, 60px);
+    padding: 40px 16px;
+    width: 100%;
+  }
+
+  /* ============ 电视机外壳 ============ */
+  .tv-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  .antenna {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    height: 90px;
+    margin-bottom: -4px;
+  }
+  .antenna span {
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #d8d8d8, #7a7a7a);
+    border-radius: 3px;
+    transform-origin: bottom center;
+    position: relative;
+  }
+  .antenna span:first-child { transform: rotate(-28deg); }
+  .antenna span:last-child  { transform: rotate(28deg); }
+  .antenna span::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    box-shadow: 0 0 8px rgba(0, 240, 255, .7);
+    left: 50%; transform: translateX(-50%);
+  }
+
+  .tv {
+    position: relative;
+    width: min(760px, 92vw);
+    background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 40%, var(--wood-dark) 100%);
+    border-radius: 34px;
+    padding: 34px 34px 30px;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, .7),
+      inset 0 4px 0 rgba(255, 255, 255, .18),
+      inset 0 -6px 12px rgba(0, 0, 0, .6);
+    border: 2px solid #2b1308;
+  }
+
+  .tv-inner {
+    background: #12070a;
+    border-radius: 26px;
+    padding: 18px;
+    box-shadow: inset 0 0 0 4px #1c0d12, inset 0 0 24px #000;
+  }
+
+  .screen {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 2px #000, inset 0 0 60px rgba(0,0,0,.9);
+    cursor: pointer;
+  }
+
+  .screen video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+  }
+
+  .test-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: repeating-linear-gradient(90deg,
+      #b0b0b0 0 12.5%, #c0c000 12.5% 25%, #00c0c0 25% 37.5%, #00c000 37.5% 50%,
+      #c000c0 50% 62.5%, #c00000 62.5% 75%, #0000c0 75% 87.5%, #000000 87.5% 100%);
+    opacity: .85;
+  }
+
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, .28) 3px,
+      rgba(0, 0, 0, .28) 4px
+    );
+  }
+
+  .rollbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 90px;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,.10), transparent);
+    animation: roll 4s linear infinite;
+  }
+  @keyframes roll {
+    0%   { top: -30%; }
+    100% { top: 110%; }
+  }
+
+  .screen .glass {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    border-radius: 22px;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.22), transparent 55%),
+      radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.55) 100%);
+  }
+
+  .screen .channel {
+    position: absolute;
+    z-index: 7;
+    right: 14px;
+    bottom: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: #7CFC00;
+    text-shadow: 0 0 8px #7CFC00;
+    pointer-events: none;
+  }
+  .screen .hint {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 8px #000;
+    opacity: .9;
+    pointer-events: none;
+  }
+
+  .tv-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 6px;
+  }
+
+  .knobs { display: flex; gap: 18px; align-items: flex-end; }
+
+  .knob {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8e8e8, #7c7c7c 60%, #3c3c3c);
+    box-shadow: 0 4px 8px rgba(0,0,0,.6), inset 0 -3px 6px rgba(0,0,0,.5);
+    position: relative;
+  }
+  .knob::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 4px;
+    height: 38%;
+    background: #222;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+  }
+  .knob.knob-ch { animation: ch-turn 6s ease-in-out infinite; }
+  .knob.knob-vol { animation: vol-turn 9s ease-in-out infinite; }
+
+  @keyframes ch-turn {
+    0%, 20%   { transform: rotate(0deg); }
+    50%, 70%  { transform: rotate(160deg); }
+    100%      { transform: rotate(0deg); }
+  }
+  @keyframes vol-turn {
+    0%, 30%   { transform: rotate(0deg); }
+    60%, 85%  { transform: rotate(-120deg); }
+    100%      { transform: rotate(0deg); }
+  }
+
+  .knob-label {
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #ffd7b3;
+    margin-top: 6px;
+    text-shadow: 0 1px 2px #000;
+  }
+
+  .speaker {
+    width: 42%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .speaker i {
+    height: 46px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #2b1207, #12070a);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.9), inset 0 -1px 0 rgba(255,255,255,.06);
+  }
+
+  /* ============ 进入官网的链接 ============ */
+  .entry a {
+    position: relative;
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(13px, 2vw, 17px);
+    letter-spacing: 1px;
+    padding: 22px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #1a0533;
+    background: linear-gradient(180deg, #fff5a0, var(--neon-yellow));
+    box-shadow: 0 0 20px rgba(255, 230, 0, .6), 0 8px 20px rgba(0,0,0,.5);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .entry a:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 40px var(--neon-yellow), 0 10px 26px rgba(0,0,0,.6);
+  }
+  .entry a small {
+    display: block;
+    margin-top: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    letter-spacing: 2px;
+    opacity: .85;
+  }
+
+  @media (max-width: 560px) {
+    .tv { padding: 18px 18px 16px; border-radius: 24px; }
+    .screen { border-radius: 16px; }
+    .knob { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 背景 -->
+  <div class="scene" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="grid"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <main>
+    <!-- 电视机 -->
+    <div class="tv-wrap">
+      <div class="antenna" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+
+      <div class="tv">
+        <div class="tv-inner">
+          <div class="screen" id="screen" title="点击屏幕播放 / 暂停">
+            <div class="test-pattern" aria-hidden="true"></div>
+            <video id="video" muted="" loop="" playsinline="" preload="auto">
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+              您的浏览器不支持 HTML5 视频播放。
+            </video>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div class="rollbar" aria-hidden="true"></div>
+            <div class="glass" aria-hidden="true"></div>
+            <div class="hint" id="hint">● 播放中</div>
+            <div class="channel" id="channel">CH 11</div>
+          </div>
+        </div>
+
+        <div class="tv-controls">
+          <div class="knobs">
+            <div>
+              <div class="knob knob-ch" aria-hidden="true"></div>
+              <div class="knob-label">频道</div>
+            </div>
+            <div>
+              <div class="knob knob-vol" aria-hidden="true"></div>
+              <div class="knob-label">音量</div>
+            </div>
+          </div>
+          <div class="speaker" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 进入官网的链接 -->
+    <div class="entry">
+      <a href="#" id="enter-site">
+        进入电视台官网 <small>ENTER OFFICIAL SITE →</small>
+      </a>
+    </div>
+  </main>
+
+<script>
+  const video = document.getElementById('video');
+  const screen = document.getElementById('screen');
+  const hint = document.getElementById('hint');
+  const channel = document.getElementById('channel');
+
+  video.play().catch(() => { /* 浏览器拦截自动播放时等待用户点击 */ });
+
+  screen.addEventListener('click', () => {
+    if (video.paused) {
+      video.play();
+    } else {
+      video.pause();
+    }
+  });
+
+  video.addEventListener('play',  () => { hint.textContent = '● 播放中'; });
+  video.addEventListener('pause', () => { hint.textContent = '▶ 点击播放'; });
+
+  setInterval(() => {
+    channel.textContent = 'CH ' + String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+  }, 4000);
+</script>
+
+
+</body>
+</html>
